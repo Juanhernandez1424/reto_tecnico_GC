@@ -33,7 +33,7 @@ automatizacion/
 - Envío del formulario con campos requeridos únicamente.
 - Validación de colores de bordes para campos válidos/erróneos.
 - Validación del modal de confirmación post-envío.
-- Pruebas con email inválido, móvil fuera de límites y selección múltiple de hobbies/género.
+- Pruebas con email inválido, móvil fuera de límites y selección múltiple de hobbies/género y subjects.
 
 ## 🔧 Tecnologías usadas
 
@@ -85,6 +85,7 @@ Se capturan screenshots en cada validación importante para facilitar el anális
 
 ## 📊 Reportería de Cucumber
 Los reportes se generan automáticamente al ejecutar las pruebas en dos formatos: HTML en target/cucumber-reports.html y JSON en reports/cucumber-report.json.
+
 ## 🧪 Requisitos
 
 - Java 11 o superior
