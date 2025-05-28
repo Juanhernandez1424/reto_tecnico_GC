@@ -2,7 +2,8 @@
 
 Este proyecto automatiza el llenado y validación del formulario en el sitio [DemoQA - Practice Form](https://demoqa.com/automation-practice-form) usando **Selenium WebDriver** con Java.
 
-## 📦 Estructura del Proyecto
+## 📦 Arquitectura del Proyecto
+Este proyecto sigue el patrón de diseño **Page Object Model (POM)** para garantizar una estructura modular, reutilizable y mantenible. La lógica de automatización se organiza en:
 
 ```
 automatizacion/
@@ -42,6 +43,8 @@ automatizacion/
 - Selenium WebDriver
 - JUnit
 - Page Object Model (POM)
+- Cucumber
+- Gherkin
 
 ## 📝 Cómo ejecutar
 
@@ -86,12 +89,16 @@ Se capturan screenshots en cada validación importante para facilitar el anális
 ## 📊 Reportería de Cucumber
 Los reportes se generan automáticamente al ejecutar las pruebas en dos formatos: HTML en target/cucumber-reports.html y JSON en reports/cucumber-report.json.
 
+## 📕 Documentación
+En la carpeta [documentation](../demoqa/documentation) se encuentran la documentación de los casos de pruebas, estrategía de pruebas y resultados esperados vs reales.
+
 ## 🧪 Requisitos
 
 - Java 11 o superior
 - Gradle
 - Navegador Chrome
 - WebDriver compatible con el navegador instalado
+- Cucumber instalado como extensión o plugin en el entorno de desarrollo
 
 ## 📄 Licencia
 
