@@ -38,7 +38,7 @@ automatizacion/
 1. Clona el repositorio:
 
    ```bash
-   git clone https://github.com/tu-usuario/automatizacion-formulario-demoqa.git
+   git clone https://github.com/Juanhernandez1424/challenge-formulario-demoqa.git
    ```
 
 2. Navega al proyecto y compílalo:
@@ -69,6 +69,8 @@ automatizacion/
 
 Se capturan screenshots en cada validación importante para facilitar el análisis de resultados.
 
+## 📊 Reportería de Cucumber
+Los reportes se generan automáticamente al ejecutar las pruebas en dos formatos: HTML en target/cucumber-reports.html y JSON en reports/cucumber-report.json.
 ## 🧪 Requisitos
 
 - Java 11 o superior

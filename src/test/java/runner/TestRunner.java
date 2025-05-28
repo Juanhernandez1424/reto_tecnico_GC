@@ -8,8 +8,9 @@ import org.junit.runner.RunWith;
 @CucumberOptions(
         features = "src/test/resources/features",
         glue = "com.automatizacion.steps",
-        plugin = {"pretty", "html:target/cucumber-reports.html"},
-        tags = "@CompleteAllFieldsForm"
+        plugin = {"pretty", "html:target/cucumber-reports.html",
+                "json:reports/cucumber-report.json"},
+        tags = "@PracticeForm"
 )
 public class TestRunner {
 }
