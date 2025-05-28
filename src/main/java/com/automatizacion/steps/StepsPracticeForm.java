@@ -91,7 +91,7 @@ public class StepsPracticeForm{
     practiceForm.tryChooseMoreThanOne();
   }
 
-
+  /*-----------------------------------Realizar selección de múltiples subjects----------------------------------------*/
   @When("Seleccionar varias opciones en campo subjects")
   public void multipleSelectionOptionsSubjects(){
     practiceForm.multipleSelectionOptionsSubjects();
