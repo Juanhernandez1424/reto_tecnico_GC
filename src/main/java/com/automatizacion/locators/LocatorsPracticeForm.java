@@ -4,16 +4,17 @@ import org.openqa.selenium.By;
 
 public class LocatorsPracticeForm {
   public By practiceFormWrapper = By.xpath("//*[@id=\"app\"]/div/div/div/div[2]/div[2]");
-  public By inputFirstName = By.xpath("//*[@id=\"firstName\"]");
-  public By inputLastName = By.xpath("//*[@id=\"lastName\"]");
-  public By inputEmail = By.xpath("//*[@id=\"userEmail\"]");
+  public By inputFirstName = By.cssSelector("#firstName");
+  public By inputLastName = By.cssSelector("#lastName");
+  public By inputEmail = By.cssSelector("#userEmail");
   public By optionsGender = By.xpath("//*[@id=\"genterWrapper\"]//label");
-  public By inputMobile = By.xpath("//*[@id=\"userNumber\"]");
+  public By inputMobile = By.cssSelector("#userNumber");
   public By inputDateOfBirth = By.xpath("//*[@id=\"dateOfBirthInput\"]");
   public By classNameYear = By.className("react-datepicker__year-select");
   public By classNameMonth = By.className("react-datepicker__month-select");
   public By classNameDay = By.className("react-datepicker__day");
   public By inputSubject = By.xpath("//*[@id=\"subjectsInput\"]");
+  public By deleteOptionSubject = By.cssSelector("#subjectsContainer > div > div.subjects-auto-complete__value-container.subjects-auto-complete__value-container--is-multi.subjects-auto-complete__value-container--has-value.css-1hwfws3 > div.css-1rhbuit-multiValue.subjects-auto-complete__multi-value > div.css-xb97g8.subjects-auto-complete__multi-value__remove");
   public By optionsHobbies = By.xpath("//*[@id=\"hobbiesWrapper\"]//label");
   public By checkBoxHobbiesMusic = By.xpath("//*[@id=\"hobbiesWrapper\"]/div[2]/div[3]/label");
   public By selectFilePicture = By.xpath("//*[@id=\"uploadPicture\"]");

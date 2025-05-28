@@ -28,7 +28,9 @@ public class PracticeForm extends BasePage {
   String yearBirthStudent = "1999";
   String monthBirthStudent = "September";
   String dayBirthStudent = "19";
-  String subjectStudent = "english";
+  String subjectEnglishStudent = "english";
+  String subjectMathsStudent = "maths";
+  String subjectArtsStudent = "arts";
   String hobbieSports = "Sports";
   String hobbieReading = "Reading";
   String hobbieMusic = "Music";
@@ -57,7 +59,7 @@ public class PracticeForm extends BasePage {
               yearBirthStudent,
               monthBirthStudent,
               dayBirthStudent);
-      input(locatorsPracticeForm.inputSubject, subjectStudent);
+      input(locatorsPracticeForm.inputSubject, subjectEnglishStudent);
       enter(locatorsPracticeForm.inputSubject);
       scrollDown(500);
       click(locatorsPracticeForm.checkBoxHobbiesMusic);
@@ -79,7 +81,7 @@ public class PracticeForm extends BasePage {
     assertEquals(locatorsPracticeForm.fieldStudentGenderModal, genderMale);
     assertEquals(locatorsPracticeForm.fieldStudentMobileModal, mobileStudent);
     assertEquals(locatorsPracticeForm.fieldStudentDateOfBirthModal, dayBirthStudent + " " + monthBirthStudent + "," + yearBirthStudent);
-    assertEquals(locatorsPracticeForm.fieldStudentSubjectsModal, subjectStudent);
+    assertEquals(locatorsPracticeForm.fieldStudentSubjectsModal, subjectEnglishStudent);
     assertEquals(locatorsPracticeForm.fieldStudentHobbiesModal, hobbieMusic);
     assertEquals(locatorsPracticeForm.fieldStudentAddressModal, currentAddressStudent);
     assertEquals(locatorsPracticeForm.fieldStudentStateAndCityModal, stateStudent + " " + cityStudent);
@@ -195,5 +197,24 @@ public class PracticeForm extends BasePage {
       selectInputOptions(locatorsPracticeForm.optionsGender, genderOther);
       screenShot();
     }
+  }
+
+  public void multipleSelectionOptionsSubjects(){
+    waitElementVisible(locatorsPracticeForm.inputSubject, 10);
+    if(visibleElement(locatorsPracticeForm.inputSubject)){
+      input(locatorsPracticeForm.inputSubject, subjectEnglishStudent);
+      enter(locatorsPracticeForm.inputSubject);
+      input(locatorsPracticeForm.inputSubject, subjectMathsStudent);
+      enter(locatorsPracticeForm.inputSubject);
+      input(locatorsPracticeForm.inputSubject, subjectArtsStudent);
+      enter(locatorsPracticeForm.inputSubject);
+      screenShot();
+    }
+  }
+
+  public void deleteOptionsSubjects(){
+    waitElementToBeClickable(locatorsPracticeForm.deleteOptionSubject,10);
+    click(locatorsPracticeForm.deleteOptionSubject);
+    screenShot();
   }
 }

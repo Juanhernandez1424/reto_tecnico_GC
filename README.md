@@ -6,15 +6,25 @@ Este proyecto automatiza el llenado y validación del formulario en el sitio [De
 
 ```
 automatizacion/
-├── locators/
-│   └── LocatorsPracticeForm.java       # Localizadores de la página
-├── pages/
-│   ├── BasePage.java                   # Clase base común con funciones reutilizables
-│   └── practice_form/
-│       └── PracticeForm.java           # Clase principal para interactuar con el formulario
-└── resources/
-    └── assets/
-        └── seguros_bolivar_logo.png   # Imagen utilizada en la prueba
+├── main/
+│   ├── locators/
+│   │   └── LocatorsPracticeForm.java        # Localizadores de la página
+│   ├── pages/
+│   │   ├── BasePage.java                    # Clase base para definir patrón de diseño POM
+│   │   └── practice_form/
+│   │       └── PracticeForm.java            # Page de Formulario para indicar acciones
+│   ├── steps/
+│   │   ├── Hooks.java                       # Configuración previa y post ejecución (@Before, @After)
+│   │   └── StepsPracticeForm.java           # Definición de Steps del feature
+├── test/
+│   ├── java/
+│   │   └── runner/
+│   │       └── TestRunner.java              # Clase para correr las pruebas (Cucumber/JUnit)
+│   └── resources/
+│       └── assets/
+│           └── seguros_bolivar_logo.png     # Imagen para cargar en el formulario
+│       └── features/
+│           └── FeaturePracticeForm.feature  # Diseño y creación de casos de prueba en lenguaje Gherkin
 ```
 
 ## 🚀 Características implementadas
@@ -53,17 +63,21 @@ automatizacion/
    ```bash
    gradle test
    ```
+   También puedes ejecutar las pruebas desde el directorio src/test/java/runner/Testrunner, haciendo clic en el ícono de “play” que aparece a la izquierda de la clase.
 
 ## ✅ Casos de prueba destacados
 
-| Método                          | Descripción                                    |
-| ------------------------------- | ---------------------------------------------- |
-| `completeFormAllFields()`       | Llena y envía todos los campos del formulario. |
-| `completeRequiredFields()`      | Envía solo los campos requeridos.              |
-| `sendInvalidEmail()`            | Intenta enviar un email con formato inválido.  |
-| `sendLimitLessField()`          | Prueba un número móvil muy corto.              |
-| `sendLimitGreaterField()`       | Prueba un número móvil muy largo.              |
-| `selectThreeHobbiesOneGender()` | Selección múltiple de hobbies y género.        |
+| Método                               | Descripción                                    |
+|--------------------------------------|------------------------------------------------|
+| `completeFormAllFields()`            | Llena y envía todos los campos del formulario. |
+| `completeRequiredFields()`           | Envía solo los campos requeridos.              |
+| `checkSentFields()`                  | Revisión de campos enviados en el formulario.  |
+| `sendInvalidEmail()`                 | Intenta enviar un email con formato inválido.  |
+| `sendLimitLessField()`               | Prueba un número móvil muy corto.              |
+| `sendLimitGreaterField()`            | Prueba un número móvil muy largo.              |
+| `selectThreeHobbiesOneGender()`      | Selección múltiple de hobbies y género.        |
+| `multipleSelectionOptionsSubjects()` | Selección múltiple de subjects.                |
+
 
 ## 📸 Evidencias
 

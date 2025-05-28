@@ -90,4 +90,15 @@ public class StepsPracticeForm{
   public void tryChooseMoreThanOne(){
     practiceForm.tryChooseMoreThanOne();
   }
+
+
+  @When("Seleccionar varias opciones en campo subjects")
+  public void multipleSelectionOptionsSubjects(){
+    practiceForm.multipleSelectionOptionsSubjects();
+  }
+
+  @Then("Eliminar algunas opciones del campo Subjects")
+  public void deleteOptionsSubjects(){
+    practiceForm.deleteOptionsSubjects();
+  }
 }

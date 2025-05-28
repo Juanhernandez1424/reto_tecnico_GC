@@ -5,6 +5,7 @@ Feature: Casos automatizados para demoqa - Practice Form
   3. Validar el límite de caracteres del campo Mobile
   4. Realizar validación de correo del campo Email
   5. Realizar combinación de selección de opciones
+  6. Seleccionar varias opciones en el campo Subjects
 
 Background: Abrir página de demoqa - practice form
   Given Abrir pagina demo qa
@@ -41,3 +42,9 @@ Scenario: Combinar opciones de seleccion
   When Seleccionar dos hobbies con un genero
   Then Seleccionar tres hobbies con un genero
   And Intentar hacer selección de dos generos
+
+#6
+@MultipleSelectionOfSubjects
+Scenario: Seleccionar varias opciones en el campo Subjects
+  When Seleccionar varias opciones en campo subjects
+  Then Eliminar algunas opciones del campo Subjects
