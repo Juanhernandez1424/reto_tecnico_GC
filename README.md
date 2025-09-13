@@ -1,40 +1,60 @@
-# Formulario de Pruebas Automatizadas - DemoQA
+# 📝 Automatización – GodoyCordoba
 
-Este proyecto automatiza el llenado y validación del formulario en el sitio [DemoQA - Practice Form](https://demoqa.com/automation-practice-form) usando **Selenium WebDriver** con Java.
+Este proyecto automatiza la creación y validación de **Creación de Usuarios, Sectores, Temas, Subtemas y Preguntas** en la plataforma **GodoyCordoba** usando **Selenium WebDriver con Java**.
 
 ## 📦 Arquitectura del Proyecto
 Este proyecto sigue el patrón de diseño **Page Object Model (POM)** para garantizar una estructura modular, reutilizable y mantenible. La lógica de automatización se organiza en:
 
 ```
-automatizacion/
+src/
 ├── main/
-│   ├── locators/
-│   │   └── LocatorsPracticeForm.java        # Localizadores de la página
-│   ├── pages/
-│   │   ├── BasePage.java                    # Clase base para definir patrón de diseño POM
-│   │   └── practice_form/
-│   │       └── PracticeForm.java            # Page de Formulario para indicar acciones
-│   ├── steps/
-│   │   ├── Hooks.java                       # Configuración previa y post ejecución (@Before, @After)
-│   │   └── StepsPracticeForm.java           # Definición de Steps del feature
+│ ├── java/com/automatizacion
+│ │ ├── locators/
+│ │ │ ├── admin/
+│ │ │ │ ├── LocatorsHome.java
+│ │ │ │ ├── LocatorsModuloPreguntas.java
+│ │ │ │ ├── LocatorsModuloSector.java
+│ │ │ │ ├── LocatorsModuloSubtemas.java
+│ │ │ │ ├── LocatorsModuloTemas.java
+│ │ │ │ └── LocatorsPageAdmin.java
+│ │ │ ├── evaluaciones/
+│ │ │ │ └── LocatorsPage.java
+│ │ ├── model/
+│ │ │ └── Credenciales.java
+│ │ ├── pages/page/
+│ │ │ ├── admin_page/
+│ │ │ │ ├── HomeAdmin.java
+│ │ │ │ ├── LoginAdmin.java
+│ │ │ │ ├── SectoresAdmin.java
+│ │ │ │ ├── TemasAdmin.java
+│ │ │ │ ├── SubtemasAdmin.java
+│ │ │ │ └── PreguntasAdmin.java
+│ │ │ ├── evaluaciones_page/
+│ │ │ │ └── Page.java
+│ │ │ ├── VariablesCompartidas.java
+│ │ │ └── BasePage.java
+│ │ ├── steps/
+│ │ │ ├── Hooks.java
+│ │ │ ├── StepsAdmin.java
+│ │ │ └── StepsEvaluaciones.java
 ├── test/
-│   ├── java/
-│   │   └── runner/
-│   │       └── TestRunner.java              # Clase para correr las pruebas (Cucumber/JUnit)
-│   └── resources/
-│       └── assets/
-│           └── seguros_bolivar_logo.png     # Imagen para cargar en el formulario
-│       └── features/
-│           └── FeaturePracticeForm.feature  # Diseño y creación de casos de prueba en lenguaje Gherkin
+│ ├── java/runner/
+│ │ └── TestRunner.java
+│ ├── resources/features/
+│ │ ├── PageAdmin.feature
+│ │ └── PageEvaluaciones.feature
+├── screenshots/ # Capturas generadas por BasePage.screenShot()
+└── config.properties # Configuración y credenciales del Admin
 ```
 
 ## 🚀 Características implementadas
 
-- Llenado de todos los campos del formulario.
-- Envío del formulario con campos requeridos únicamente.
-- Validación de colores de bordes para campos válidos/erróneos.
-- Validación del modal de confirmación post-envío.
-- Pruebas con email inválido, móvil fuera de límites y selección múltiple de hobbies/género y subjects.
+- Creación automática de usuario inexistente.
+- Login automático con credenciales de administrador.
+- Navegación por módulos **Sectores, Temas, Subtemas y Preguntas**.
+- Creación de 3 entidades para cada módulo.
+- Uso de `VariablesCompartidas` para compartir datos entre steps.
+- Captura de evidencias (screenshots) en cada paso importante.
 
 ## 🔧 Tecnologías usadas
 
@@ -45,52 +65,48 @@ automatizacion/
 - Page Object Model (POM)
 - Cucumber
 - Gherkin
+- Faker
 
 ## 📝 Cómo ejecutar
 
 1. Clona el repositorio:
 
    ```bash
-   git clone https://github.com/Juanhernandez1424/challenge-formulario-demoqa.git
+   git clone 
    ```
 
 2. Navega al proyecto y compílalo:
 
    ```bash
-   cd automatizacion-formulario-demoqa
-   ./gradle clean build
+   cd automatizacion-godoycordoba-admin
+   ./gradlew clean build
    ```
 
 3. Ejecuta las pruebas:
 
    ```bash
-   gradle test
+   ./gradlew test
    ```
    También puedes ejecutar las pruebas desde el directorio src/test/java/runner/Testrunner, haciendo clic en el ícono de “play” que aparece a la izquierda de la clase.
 
 ## ✅ Casos de prueba destacados
 
-| Método                               | Descripción                                    |
-|--------------------------------------|------------------------------------------------|
-| `completeFormAllFields()`            | Llena y envía todos los campos del formulario. |
-| `completeRequiredFields()`           | Envía solo los campos requeridos.              |
-| `checkSentFields()`                  | Revisión de campos enviados en el formulario.  |
-| `sendInvalidEmail()`                 | Intenta enviar un email con formato inválido.  |
-| `sendLimitLessField()`               | Prueba un número móvil muy corto.              |
-| `sendLimitGreaterField()`            | Prueba un número móvil muy largo.              |
-| `selectThreeHobbiesOneGender()`      | Selección múltiple de hobbies y género.        |
-| `multipleSelectionOptionsSubjects()` | Selección múltiple de subjects.                |
+| Caso                        | Descripción                                     |
+|-----------------------------|-------------------------------------------------|
+| `Crear usuario inexistente` | Se crea un usuario inexitsente e inicia sesión. |
+| `Crear 3 Sectores`          | Inicia sesión y crea 3 sectores.                |
+| `Crear 3 temas`             | Inicia sesión y crea 3 temas.                   |
+| `Crear 3 subtemas`          | Inicia sesión y crea 3 subtemas.                |
+| `Crear 3 preguntas`         | Inicia sesión y crea 3 preguntas.               |
 
 
 ## 📸 Evidencias
 
 Se capturan screenshots en cada validación importante para facilitar el análisis de resultados.
+Las capturas se almacenan en screenshots/ con nombre: Screenshot-yyyyMMdd-HHmmss.png
 
 ## 📊 Reportería de Cucumber
-Los reportes se generan automáticamente al ejecutar las pruebas en dos formatos: HTML en target/cucumber-reports.html y JSON en reports/cucumber-report.json.
-
-## 📕 Documentación
-En la carpeta [documentation](../demoqa/documentation) se encuentran la documentación de los casos de pruebas, estrategía de pruebas y resultados esperados vs reales.
+Los reportes se generan automáticamente al ejecutar las pruebas en dos formatos: HTML en target/cucumber-reports.html y JSON en reports/cucumber-report.json. Este último, por si se necesita hacer integración continua CI/CD
 
 ## 🧪 Requisitos
 

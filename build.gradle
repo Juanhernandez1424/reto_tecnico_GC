@@ -23,6 +23,9 @@ dependencies {
     // JUnit
     testImplementation 'junit:junit:4.13.2'
 
+    // Faker
+    implementation("com.github.javafaker:javafaker:1.0.2")
+
     // WebDriver Manager
     implementation 'io.github.bonigarcia:webdrivermanager:5.5.3'
 }
